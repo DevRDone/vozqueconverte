@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Voz que Converte</title>
+    <meta name="description"
+        content="Participe da Imersão 100% Online e aprenda o método usado pelos maiores nomes do marketing digital para atrair clientes diariamente e faturar alto na internet.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        onest: ['"Onest"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B0B0B',
+                            card: '#141414',
+                            border: '#262626',
+                            green: '#00C853',
+                            greenHover: '#00E676',
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: "Onest", sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E9DE7D;
+        }
+
+        /* Gradient Text (.degrade2 in source) */
+        .degrade2 {
+            background: linear-gradient(136deg, #C04C03 0%, #DED059 34.6%, #F8F8B4 75%, #E7E7DA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .module-title-gradient {
+            background: linear-gradient(135deg, #E7E7DA, #F8F8B4, #DED059, #C04C03);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .bg-topbar {
+            background-image: linear-gradient(90deg, #E9DE7D 0%, #928624 100%);
+        }
+
+        .bg-neon2 {
+            background: radial-gradient(circle, rgba(222, 208, 89, 0.15) 0%, rgba(5, 5, 5, 0) 70%);
+            width: 100%;
+            height: 400px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card-bg {
+            background-image: radial-gradient(at top center, #F5F6F021 0%, #050505 100%);
+            background-color: #141414;
+        }
+
+        /* Glow effects */
+        .glow-yellow {
+            box-shadow: 0 0 40px -10px rgba(222, 208, 89, 0.3);
+        }
+
+        /* CTA Pulse Animation */
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(0, 200, 83, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 200, 83, 0);
+            }
+        }
+
+        .btn-cta {
+            animation: pulse-green 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            animation: none;
+            box-shadow: 0 0 40px 0 rgba(0, 200, 83, 0.6);
+        }
+
+        /* Marquee for carousel */
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 16px;
+        }
+
+        .marquee-content {
+            display: flex;
+            flex-shrink: 0;
+            gap: 16px;
+            animation: scroll 40s linear infinite;
+        }
+
+        @keyframes scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(calc(-100% - 16px));
+            }
+        }
+
+        /* Accordion transitions */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .accordion-content.active {
+            max-height: 500px;
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-icon.active {
+            transform: rotate(45deg);
+        }
+
+        /* Grain overlay */
+        .bg-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Ribbon */
+        .ribbon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+            z-index: 20;
+        }
+
+        .ribbon::before {
+            content: "PRE-VENDA";
+            position: absolute;
+            width: 250px;
+            height: 35px;
+            background: #DED059;
+            color: #000;
+            text-align: center;
+            line-height: 35px;
+            font-family: 'Onest', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            text-transform: uppercase;
+            transform: rotate(-45deg);
+            top: 40px;
+            left: -60px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-[#E9DE7D] selection:text-black">
+
+    <!-- Grain Overlay for premium feel -->
+    <div class="bg-grain"></div>
+
+    <!-- 1. Header / Top Bar -->
+    <div class="bg-topbar py-2 px-4 z-40 relative shadow-lg">
+        <div class="max-w-3xl mx-auto flex items-center justify-between text-black font-extrabold uppercase">
+            <div class="text-right leading-tight hidden md:block" style="font-family: 'Onest', sans-serif;">
+                <span style="font-size: 18px">LOTE PROMOCIONAL</span><br>
+                <span style="font-size: 14px" class="font-bold">A OFERTA ENCERRA EM:</span>
+            </div>
+            <div class="countdown flex items-center justify-center md:justify-end gap-3 text-3xl font-black mx-auto md:mx-0 w-full md:w-auto"
+                id="countdown">
+                <div class="day flex flex-col items-center leading-none"><span
+                        class="num tracking-tighter">0</span><span
+                        class="word text-[10px] font-bold mt-1 tracking-widest text-black/70">DIAS</span></div>
+                <span class="text-xl self-start mt-1">.</span>
+                <div class="hour flex flex-col items-center leading-none"><span
+                        class="num tracking-tighter">00</span><span
+                        class="word text-[10px] font-bold mt-1 tracking-widest text-black/70">HRS</span></div>
+                <span class="text-xl self-start mt-1">.</span>
+                <div class="min flex flex-col items-center leading-none"><span
+                        class="num tracking-tighter">00</span><span
+                        class="word text-[10px] font-bold mt-1 tracking-widest text-black/70">MIN</span></div>
+                <span class="text-xl self-start mt-1">.</span>
+                <div class="sec flex flex-col items-center leading-none"><span
+                        class="num tracking-tighter">00</span><span
+                        class="word text-[10px] font-bold mt-1 tracking-widest text-black/70">SEG</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Hero Section -->
+    <section class="relative pt-8 pb-16 md:pt-12 md:pb-20 px-4 lg:px-8 bg-cover bg-center"
+        style="background-image: url('img/capa%20banner%20nathalia.PNG');" id="hero">
+        <!-- Corner Ribbon -->
+        <div class="ribbon hidden md:block"></div>
+
+        <div class="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center relative z-10 md:pt-10">
+            <!-- Left Column: Content -->
+            <div
+                class="w-full md:w-[55%] lg:w-[50%] flex flex-col items-center md:items-start text-center md:text-left">
+
+                <img src="img/logo.PNG" alt="Voz que Converte Logo"
+                    class="w-full max-w-[280px] md:max-w-[340px] mb-6 object-contain">
+
+                <h1
+                    class="text-[40px] md:text-5xl lg:text-[56px] font-extrabold leading-[1.1] mb-6 tracking-tight font-onest">
+                    Aprenda o método que converte ligações em <b class="degrade2">vendas.</b>
+                </h1>
+
+
+
+                <p class="text-[17px] md:text-[18px] text-[#F5F6F0B3] mb-8 max-w-[550px] leading-relaxed">
+                    A automação traz o lead, mas é a sua voz que fecha a venda. Um método validado para transformar
+                    contatos frios em clientes fiéis — sem scripts engessados, sem pressão barata. Apenas conversas
+                    reais que convertem (e reduzem a inadimplência).
+                </p>
+
+                <div class="w-full max-w-lg mx-auto md:mx-0">
+                    <a href="#checkout"
+                        class="btn-cta block w-full bg-brand-green hover:bg-brand-greenHover text-white text-center font-extrabold text-[17px] md:text-[19px] py-5 rounded-lg tracking-wide mb-4 shadow-lg shadow-brand-green/30 uppercase">
+                        QUERO DOMINAR VENDAS POR LIGAÇÃO
+                    </a>
+
+                    <h2
+                        class="text-[14px] text-gray-400 text-center md:text-left flex items-center justify-center md:justify-start gap-2 mt-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#DED059"
+                            viewBox="0 0 256 256">
+                            <path
+                                d="M208,40H48A16,16,0,0,0,32,56v58.77c0,89.61,75.82,119.34,91,124.39a15.53,15.53,0,0,0,10,0c15.2-5.05,91-34.78,91-124.39V56A16,16,0,0,0,208,40Zm-80,183c-13.87-4.83-75-32.9-75-108.2V56H128Z">
+                            </path>
+                        </svg>
+                        Garantia de 7 dias· Acesso Imediato
+                    </h2>
+                </div>
+            </div>
+            <!-- Right Column (Empty for background image to show) -->
+            <div class="w-full md:w-[40%] hidden md:block h-[500px]"></div>
+        </div>
+
+        <!-- Divisor absolute positioned -->
+        <a href="#proxima-secao"
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[50%] z-40 opacity-70 hover:opacity-100 transition cursor-pointer">
+            <img src="https://www.amaquinaextrema.com/wp-content/uploads/divisor.svg" alt="Divisor" width="34"
+                height="60">
+        </a>
+    </section>
+
+    <!-- 3. Problem & Author Transition -->
+    <section class="py-24 px-4 bg-[#050505] relative" id="proxima-secao">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+            <h3 class="text-3xl md:text-[36px] font-extrabold leading-tight mb-8 font-onest">
+                Está cansado de lutar todos os dias para vender... <br class="hidden md:block">
+                <b class="degrade2">e mesmo assim o dinheiro nunca ser suficiente?</b>
+            </h3>
+
+            <div
+                class="text-[17px] md:text-[18px] text-[#F5F6F0B3] mb-8 leading-relaxed text-left md:text-center max-w-3xl mx-auto space-y-6">
+                <p>Você investe rios de dinheiro em tráfego. O lead clica, cai no seu WhatsApp, mas de repente...
+                    silêncio.</p>
+                <p>Enquanto a concorrência fatura alto, <b style="color: #F5F6F0">você vê potenciais clientes ignorando
+                        suas mensagens automáticas e desistindo da compra.</b></p>
+                <p>A verdade é que:</p>
+                <p><b style="color:white;font-size:22px">O PROBLEMA NÃO É O LEAD. É A FALTA DE CONEXÃO!</b></p>
+                <p>Você já tentou usar scripts prontos, robôs de atendimento e mensagens frias, mas o resultado é sempre
+                    o mesmo: objeções não resolvidas e calotes na hora de pagar. É hora de mudar o jogo.</p>
+            </div>
+
+            <div class="w-full flex justify-center my-16">
+                <div class="w-24 h-[1px] bg-brand-border"></div>
+            </div>
+        </div>
+
+        <!-- New Comparison Section -->
+        <div class="max-w-[1000px] mx-auto w-full mt-12 mb-16 px-4">
+            <h3 class="text-3xl md:text-[34px] font-extrabold mb-4 font-onest text-center text-white">
+                O custo da mensagem <b class="degrade2">ignorada</b>
+            </h3>
+            <p class="text-[17px] text-gray-400 text-center max-w-2xl mx-auto mb-12">
+                O caminho padrão está custando o seu lucro. Hoje, quase todo mundo segue a mesma cartilha: Lead clica no
+                anúncio → Cai no WhatsApp → Recebe mensagem automática → Para de responder.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-6 w-full">
+                <!-- Bad Way -->
+                <div
+                    class="w-full md:w-1/2 bg-[#0C0C0C] border border-red-900/30 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-red-600"></div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-red-900/30 flex items-center justify-center text-red-500">
+                            <i class="ph ph-robot text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-lg">IA & Automação X1</h4>
+                            <p class="text-red-400 text-sm">Inadimplência Alta • Lead Esfria</p>
+                        </div>
+                    </div>
+
+                    <!-- Chat Simulation -->
+                    <div class="space-y-4 mb-6">
+                        <!-- Lead -->
+                        <div class="flex justify-start">
+                            <div
+                                class="bg-[#1A1A1A] border border-[#222] rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-300 max-w-[85%] shadow-md">
+                                Olá, como funciona esse tratamento? Como é esse pagamento depois da entrega?
+                            </div>
+                        </div>
+                        <!-- Bot -->
+                        <div class="flex justify-end">
+                            <div
+                                class="bg-[#262626] border border-[#333] rounded-2xl rounded-tr-sm px-4 py-3 text-sm text-white max-w-[85%] shadow-md">
+                                Olá, como posso ajudá-lo? Poderia me dizer seu nome completo e CPF para iniciar o
+                                atendimento?
+                            </div>
+                        </div>
+                        <!-- Lead -->
+                        <div class="flex justify-start">
+                            <div
+                                class="bg-[#1A1A1A] border border-[#222] rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-300 max-w-[85%] shadow-md">
+                                Mas eu só queria tirar uma dúvida antes de passar meus dados...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-red-900/20 border border-red-900/30 rounded-xl p-4 text-red-300 text-sm font-medium flex items-start gap-3 mt-auto">
+                        <i class="ph ph-x-circle text-lg shrink-0 mt-0.5"></i>
+                        <p>Lead ignora a mensagem, não gera compromisso moral e gera calote no After Pay.</p>
+                    </div>
+                </div>
+
+                <!-- Good Way -->
+                <div
+                    class="w-full md:w-1/2 bg-[#0C0C0C] border border-[#DED059]/30 rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#DED059] to-[#F8F8B4]"></div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#DED059]/10 flex items-center justify-center text-[#DED059]">
+                            <i class="ph ph-phone-call text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-lg">Conexão por Voz no X1</h4>
+                            <p class="text-[#DED059] text-sm">Blindagem Contra Inadimplência</p>
+                        </div>
+                    </div>
+
+                    <!-- Chat Simulation -->
+                    <div class="space-y-4 mb-6">
+                        <!-- Lead -->
+                        <div class="flex justify-start">
+                            <div
+                                class="bg-[#1A1A1A] border border-[#222] rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-300 max-w-[85%] shadow-md">
+                                Olá, como funciona esse tratamento? Como é esse pagamento depois da entrega?
+                            </div>
+                        </div>
+                        <!-- Closer -->
+                        <div class="flex justify-end">
+                            <div
+                                class="bg-[#142A1A] border border-[#1F4529] rounded-2xl rounded-tr-sm px-4 py-3 text-sm text-white max-w-[85%] shadow-md">
+                                Oi, tudo bem? Poderia te ligar para explicar melhor sobre o tratamento e entender melhor
+                                a sua necessidade?
+                            </div>
+                        </div>
+                        <!-- Lead -->
+                        <div class="flex justify-start">
+                            <div
+                                class="bg-[#1A1A1A] border border-[#222] rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-gray-300 max-w-[85%] shadow-md">
+                                Oi, pode ligar
+                            </div>
+                        </div>
+
+                        <!-- Call Visual -->
+                        <div class="flex justify-end">
+                            <div
+                                class="bg-[#142A1A] border border-[#1F4529] rounded-2xl rounded-tr-sm px-4 py-3 text-sm text-white max-w-[85%] shadow-md flex items-center gap-3 w-full sm:w-[85%]">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-brand-green/20 flex items-center justify-center text-brand-green shrink-0">
+                                    <i class="ph-fill ph-phone"></i>
+                                </div>
+                                <div class="flex-1 w-full">
+                                    <div class="h-1.5 w-full bg-white/20 rounded-full overflow-hidden">
+                                        <div class="h-full bg-brand-green w-1/3"></div>
+                                    </div>
+                                    <div class="flex justify-between mt-1 text-[11px] text-gray-400 font-mono">
+                                        <span>01:40</span>
+                                        <span>Confiança</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-brand-green/10 border border-brand-green/20 rounded-xl p-4 text-brand-green text-sm font-medium flex items-start gap-3 mt-auto">
+                        <i class="ph ph-check-circle text-lg shrink-0 mt-0.5"></i>
+                        <p>Objeções destruídas ao vivo, confiança absoluta e pagamento garantido no pós-venda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="w-full max-w-3xl mx-auto mt-20 text-center bg-brand-card/50 p-8 md:p-10 rounded-2xl border border-brand-border backdrop-blur-sm">
+                <h3 class="text-[18px] font-extrabold text-[#DED059] tracking-widest uppercase mb-6 font-onest">
+                    O Princípio Fundamental
+                </h3>
+                <p
+                    class="text-[18px] md:text-[24px] text-white font-medium leading-relaxed italic border-l-4 border-[#DED059] pl-6 md:pl-8 text-left inline-block">
+                    "Vender bem no x1 não é sobre empurrar um produto. É sobre remover inseguranças com honestidade e
+                    presença. Quem domina a ligação humana, domina o mercado."
+                </p>
+                <p class="text-gray-400 mt-6 text-right pr-6 font-bold uppercase tracking-widest text-sm">- Nathalia</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Scroll Texts & Transition Call -->
+    <section
+        class="py-24 bg-brand-dark overflow-hidden border-y border-brand-border/30 relative flex flex-col items-center justify-center min-h-[400px]">
+        <!-- Background Marquee Rows -->
+        <div class="absolute inset-0 flex flex-col justify-center opacity-40" style="z-index: 1;">
+            <div class="marquee w-full mb-6">
+                <div class="marquee-content items-center !gap-12" style="animation-duration: 60s;">
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">FATURAMENTO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">ESCALABILIDADE</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">AUTORIDADE</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">RECONHECIMENTO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">DEMANDA</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">INDICAÇÕES</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">RELEVÂNCIA</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">LUCRO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">EXPANSÃO</span>
+                    <!-- Duplicate for loop -->
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">FATURAMENTO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">ESCALABILIDADE</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">AUTORIDADE</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">RECONHECIMENTO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">DEMANDA</span>
+                </div>
+            </div>
+            <div class="marquee w-full">
+                <div class="marquee-content items-center !gap-12"
+                    style="animation-duration: 50s; animation-direction: reverse;">
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">NEGOCIAÇÃO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">ESTABILIDADE
+                        FINANCEIRA</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">TRÁFEGO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">RENTABILIDADE</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">RECORRÊNCIA</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">CONSTÂNCIA</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">DESEJO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">DOMÍNIO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">OPORTUNIDADES</span>
+                    <!-- Duplicate for loop -->
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">NEGOCIAÇÃO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">ESTABILIDADE
+                        FINANCEIRA</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">TRÁFEGO</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">RENTABILIDADE</span>
+                    <span
+                        class="text-[20px] font-bold text-gray-600 uppercase tracking-widest whitespace-nowrap">RECORRÊNCIA</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Foreground Box -->
+        <div
+            class="relative z-10 bg-[#0C0C0C]/95 border border-[#222] rounded-[24px] p-8 md:p-14 max-w-4xl mx-4 text-center shadow-2xl backdrop-blur-md">
+            <h3 class="text-3xl md:text-[34px] font-extrabold font-onest leading-tight">
+                Mas se quiser virar esse jogo de <br class="hidden md:block">
+                uma vez por todas, <b class="degrade2">eu posso te <br class="hidden md:block">
+                    mostrar o caminho.</b>
+            </h3>
+        </div>
+    </section>
+
+    <!-- 5. For Who & What You Will Learn -->
+    <section class="py-24 px-4 relative bg-[#050505]">
+        <div class="max-w-6xl mx-auto relative z-10 flex flex-col items-center">
+
+            <h2 class="text-3xl md:text-[36px] font-extrabold text-center mb-10 font-onest">
+                <b class="degrade2">Para quem é</b> este curso?
+            </h2>
+
+            <!-- Box for the 3 items -->
+            <div class="w-full max-w-[850px] bg-[#0C0C0C] border border-[#222] rounded-[24px] p-8 md:p-10 shadow-2xl">
+
+                <!-- Item 1 -->
+                <div class="flex items-center gap-5 pb-6 border-b border-[#222]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none"
+                        class="flex-shrink-0">
+                        <path
+                            d="M11.8749 16.3072C11.3818 15.824 10.5904 15.832 10.1072 16.3251C9.62403 16.8182 9.63203 17.6096 10.1251 18.0928L11.8749 16.3072ZM13.8571 20L12.9822 20.8928C13.4683 21.3691 14.246 21.3691 14.7321 20.8928L13.8571 20ZM21.8749 13.8928C22.368 13.4096 22.376 12.6182 21.8928 12.1251C21.4096 11.632 20.6182 11.624 20.1251 12.1072L21.8749 13.8928ZM8.37409 2.79094C7.77652 3.13662 7.57231 3.90128 7.91799 4.49886C8.26367 5.09643 9.02833 5.30064 9.62591 4.95496L8.37409 2.79094ZM4.95496 9.62591C5.30064 9.02833 5.09643 8.26367 4.49886 7.91799C3.90128 7.57231 3.13662 7.77652 2.79094 8.37409L4.95496 9.62591ZM10.1251 18.0928L12.9822 20.8928L14.7321 19.1072L11.8749 16.3072L10.1251 18.0928ZM14.7321 20.8928L21.8749 13.8928L20.1251 12.1072L12.9822 19.1072L14.7321 20.8928ZM28.75 16C28.75 23.0416 23.0416 28.75 16 28.75V31.25C24.4223 31.25 31.25 24.4223 31.25 16H28.75ZM16 28.75C8.95837 28.75 3.25 23.0416 3.25 16H0.75C0.75 24.4223 7.57766 31.25 16 31.25V28.75ZM16 3.25C23.0416 3.25 28.75 8.95837 28.75 16H31.25C31.25 7.57766 24.4223 0.75 16 0.75V3.25ZM9.62591 4.95496C11.5 3.87086 13.6756 3.25 16 3.25V0.75C13.2244 0.75 10.6184 1.49266 8.37409 2.79094L9.62591 4.95496ZM3.25 16C3.25 13.6756 3.87086 11.5 4.95496 9.62591L2.79094 8.37409C1.49266 10.6184 0.75 13.2244 0.75 16H3.25Z"
+                            fill="url(#paint0_linear_66_9)"></path>
+                        <defs>
+                            <linearGradient id="paint0_linear_66_9" x1="2.01939" y1="30" x2="30.5747" y2="29.4217"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#C04C03"></stop>
+                                <stop offset="0.346042" stop-color="#DED059"></stop>
+                                <stop offset="0.75" stop-color="#F8F8B4"></stop>
+                                <stop offset="1" stop-color="#E7E7DA"></stop>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="text-[17px] text-gray-200">Vendedores que querem aumentar a conversão de
+                        leads frios no X1;</span>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="flex items-center gap-5 py-6 border-b border-[#222]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none"
+                        class="flex-shrink-0">
+                        <path
+                            d="M11.8749 16.3072C11.3818 15.824 10.5904 15.832 10.1072 16.3251C9.62403 16.8182 9.63203 17.6096 10.1251 18.0928L11.8749 16.3072ZM13.8571 20L12.9822 20.8928C13.4683 21.3691 14.246 21.3691 14.7321 20.8928L13.8571 20ZM21.8749 13.8928C22.368 13.4096 22.376 12.6182 21.8928 12.1251C21.4096 11.632 20.6182 11.624 20.1251 12.1072L21.8749 13.8928ZM8.37409 2.79094C7.77652 3.13662 7.57231 3.90128 7.91799 4.49886C8.26367 5.09643 9.02833 5.30064 9.62591 4.95496L8.37409 2.79094ZM4.95496 9.62591C5.30064 9.02833 5.09643 8.26367 4.49886 7.91799C3.90128 7.57231 3.13662 7.77652 2.79094 8.37409L4.95496 9.62591ZM10.1251 18.0928L12.9822 20.8928L14.7321 19.1072L11.8749 16.3072L10.1251 18.0928ZM14.7321 20.8928L21.8749 13.8928L20.1251 12.1072L12.9822 19.1072L14.7321 20.8928ZM28.75 16C28.75 23.0416 23.0416 28.75 16 28.75V31.25C24.4223 31.25 31.25 24.4223 31.25 16H28.75ZM16 28.75C8.95837 28.75 3.25 23.0416 3.25 16H0.75C0.75 24.4223 7.57766 31.25 16 31.25V28.75ZM16 3.25C23.0416 3.25 28.75 8.95837 28.75 16H31.25C31.25 7.57766 24.4223 0.75 16 0.75V3.25ZM9.62591 4.95496C11.5 3.87086 13.6756 3.25 16 3.25V0.75C13.2244 0.75 10.6184 1.49266 8.37409 2.79094L9.62591 4.95496ZM3.25 16C3.25 13.6756 3.87086 11.5 4.95496 9.62591L2.79094 8.37409C1.49266 10.6184 0.75 13.2244 0.75 16H3.25Z"
+                            fill="url(#paint0_linear_66_9)"></path>
+                    </svg>
+                    <span class="text-[17px] text-gray-200">Empreendedores e donos de negócio que sofrem com alta taxa
+                        de inadimplência (especialmente no modelo After Pay);</span>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="flex items-center gap-5 pt-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32" fill="none"
+                        class="flex-shrink-0">
+                        <path
+                            d="M11.8749 16.3072C11.3818 15.824 10.5904 15.832 10.1072 16.3251C9.62403 16.8182 9.63203 17.6096 10.1251 18.0928L11.8749 16.3072ZM13.8571 20L12.9822 20.8928C13.4683 21.3691 14.246 21.3691 14.7321 20.8928L13.8571 20ZM21.8749 13.8928C22.368 13.4096 22.376 12.6182 21.8928 12.1251C21.4096 11.632 20.6182 11.624 20.1251 12.1072L21.8749 13.8928ZM8.37409 2.79094C7.77652 3.13662 7.57231 3.90128 7.91799 4.49886C8.26367 5.09643 9.02833 5.30064 9.62591 4.95496L8.37409 2.79094ZM4.95496 9.62591C5.30064 9.02833 5.09643 8.26367 4.49886 7.91799C3.90128 7.57231 3.13662 7.77652 2.79094 8.37409L4.95496 9.62591ZM10.1251 18.0928L12.9822 20.8928L14.7321 19.1072L11.8749 16.3072L10.1251 18.0928ZM14.7321 20.8928L21.8749 13.8928L20.1251 12.1072L12.9822 19.1072L14.7321 20.8928ZM28.75 16C28.75 23.0416 23.0416 28.75 16 28.75V31.25C24.4223 31.25 31.25 24.4223 31.25 16H28.75ZM16 28.75C8.95837 28.75 3.25 23.0416 3.25 16H0.75C0.75 24.4223 7.57766 31.25 16 31.25V28.75ZM16 3.25C23.0416 3.25 28.75 8.95837 28.75 16H31.25C31.25 7.57766 24.4223 0.75 16 0.75V3.25ZM9.62591 4.95496C11.5 3.87086 13.6756 3.25 16 3.25V0.75C13.2244 0.75 10.6184 1.49266 8.37409 2.79094L9.62591 4.95496ZM3.25 16C3.25 13.6756 3.87086 11.5 4.95496 9.62591L2.79094 8.37409C1.49266 10.6184 0.75 13.2244 0.75 16H3.25Z"
+                            fill="url(#paint0_linear_66_9)"></path>
+                    </svg>
+                    <span class="text-[17px] text-gray-200">Profissionais que dependem do WhatsApp para fechar vendas,
+                        mas não aguentam mais ser ignorados pelos clientes.</span>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="w-full flex justify-center my-16 opacity-30">
+                <div class="w-24 h-[1px] bg-brand-border"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto w-full relative">
+                <h2
+                    class="text-[14px] text-brand-green font-bold tracking-widest uppercase mb-4 font-onest text-center">
+                    A ARQUITETURA DA LIGAÇÃO
+                </h2>
+                <h2 class="text-3xl md:text-[38px] font-extrabold text-center mb-16 font-onest text-white">
+                    10 Módulos de <span class="degrade2">Conteúdo Direto ao Ponto</span>
+                </h2>
+
+                <!-- Desktop Navigation Arrows -->
+                <button id="btnPrevModule"
+                    class="hidden md:flex absolute left-0 lg:left-4 top-[55%] -translate-y-1/2 w-12 h-12 bg-[#141414] border border-[#262626] rounded-full items-center justify-center text-white hover:bg-[#DED059] hover:text-black transition-colors z-20 shadow-[0_0_20px_rgba(0,0,0,0.5)] cursor-pointer">
+                    <i class="ph ph-caret-left text-2xl"></i>
+                </button>
+                <button id="btnNextModule"
+                    class="hidden md:flex absolute right-0 lg:right-4 top-[55%] -translate-y-1/2 w-12 h-12 bg-[#141414] border border-[#262626] rounded-full items-center justify-center text-white hover:bg-[#DED059] hover:text-black transition-colors z-20 shadow-[0_0_20px_rgba(0,0,0,0.5)] cursor-pointer">
+                    <i class="ph ph-caret-right text-2xl"></i>
+                </button>
+
+                <div id="modules-carousel"
+                    class="flex overflow-x-auto snap-x snap-mandatory gap-5 max-w-[1140px] mx-auto w-full pb-8 px-4 scrollbar-hide">
+                    <!-- Module 1 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 1</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Mentalidade
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                Entenda por que a voz humana continua sendo a arma mais letal para fechar vendas de alto
+                                valor, mesmo na era da automação e inteligência artificial.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 2 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 2</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Preparação
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                Aprenda a mapear o histórico e o comportamento do seu lead. Descubra como ter o contexto
+                                perfeito na ponta da língua sem parecer um interrogatório.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 3</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Primeiros <span class="text-[#DED059]">30 segundos</span>
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                O jogo é ganho ou perdido nos segundos iniciais. Domine técnicas para quebrar o gelo com
+                                total naturalidade e prender a atenção desde o primeiro "alô".
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 4 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 4</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Rapport
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                A verdadeira persuasão mora na escuta. Descubra como criar uma conexão magnética e
+                                profunda com seu cliente apenas deixando que ele fale o que você precisa ouvir.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 5 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 5</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Perguntas <span class="text-[#DED059]">certas</span>
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                Pare de adivinhar o que o cliente quer. Aprenda a fazer perguntas cirúrgicas que expõem
+                                as necessidades reais dele, criando desejo sem precisar de terrorismo psicológico.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 6 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 6</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Apresentação <span class="text-[#DED059]">honesta</span>
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                A confiança vende mais que o hype. Veja como apresentar seu produto com total clareza e
+                                transparência, fazendo com que a verdade seja seu maior argumento de conversão.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 7 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 7</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Objeções
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                Destrua as barreiras do "tá caro" e "vou pensar". Aprenda a lidar com as desculpas mais
+                                comuns usando fatos e empatia, sem precisar de gatilhos mentais baratos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 8 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 8</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Fechamento
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                O momento de passar o cartão não precisa ser tenso. Saiba identificar o timing exato
+                                para conduzir o fechamento de forma natural, sem empurrar a venda goela abaixo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 9 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 9</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Pós-venda
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                A primeira venda é só o começo. Construa processos de acompanhamento que transformam
+                                compradores de primeira viagem em clientes leais e promotores da sua marca.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Module 10 -->
+                    <div class="relative flex-none snap-center w-[85vw] md:w-full max-w-[350px] rounded-[16px] bg-[#050505] p-[40px_30px] border border-white/5 transition-transform duration-300 hover:-translate-y-1 overflow-hidden"
+                        style="background-image: url('https://www.amaquinaextrema.com/wp-content/uploads/frame-242.webp'); background-size: cover; background-position: center;">
+                        <!-- Top Glow Edge -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[40%] h-[2px] bg-[#FFF8C9]"></div>
+                        <!-- Top Glow Blur Cast -->
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[50px] bg-[#DED059] opacity-30 blur-[30px]">
+                        </div>
+
+                        <div class="relative z-10 flex flex-col text-left h-full">
+                            <span class="font-onest font-normal text-[#c4c4c4] text-[15px] mb-2">Módulo 10</span>
+                            <h3
+                                class="font-['Aspekta',sans-serif] text-[26px] font-bold leading-[1.2em] tracking-[-0.5px] module-title-gradient">
+                                Escala
+                            </h3>
+
+                            <div class="w-full h-[1px] bg-white/10 my-6"></div>
+
+                            <p class="font-onest text-[15px] text-[#e0e0e0] leading-[1.6]">
+                                Pare de ser o único vendedor da sua empresa. Aprenda a estruturar, treinar e escalar um
+                                time de elite que replica seus resultados mantendo o mesmo padrão ético e de qualidade.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+
+    <!-- Bônus / Arsenal -->
+    <section class="py-24 px-4 bg-[#050505] border-t border-brand-border/30">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-[38px] font-extrabold text-center mb-16 leading-tight font-onest text-white">
+                O SEU <b class="degrade2">ARSENAL DE CONVERSÃO</b>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-20">
+                <!-- Bonus 1 -->
+                <div
+                    class="bg-[#0C0C0C] border border-[#222] rounded-2xl p-8 flex flex-col items-start hover:border-[#DED059]/40 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#DED059]/10 flex items-center justify-center text-[#DED059] mb-6">
+                        <i class="ph ph-video-camera text-2xl"></i>
+                    </div>
+                    <h4 class="text-[20px] font-bold font-onest text-white mb-2">Aulas Direto ao Ponto</h4>
+                    <p class="text-[#F5F6F0B3] text-[15px] leading-relaxed">Sem enrolação, você estuda e já aplica no
+                        mesmo dia.</p>
+                </div>
+
+                <!-- Bonus 2 -->
+                <div
+                    class="bg-[#0C0C0C] border border-[#222] rounded-2xl p-8 flex flex-col items-start hover:border-[#DED059]/40 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#DED059]/10 flex items-center justify-center text-[#DED059] mb-6">
+                        <i class="ph ph-file-pdf text-2xl"></i>
+                    </div>
+                    <h4 class="text-[20px] font-bold font-onest text-white mb-2">Mapas Mentais em PDF</h4>
+                    <p class="text-[#F5F6F0B3] text-[15px] leading-relaxed">O passo a passo visual para não se perder em
+                        nenhuma etapa da ligação.</p>
+                </div>
+
+                <!-- Bonus 3 -->
+                <div
+                    class="bg-[#0C0C0C] border border-[#222] rounded-2xl p-8 flex flex-col items-start hover:border-[#DED059]/40 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#DED059]/10 flex items-center justify-center text-[#DED059] mb-6">
+                        <i class="ph ph-headphones text-2xl"></i>
+                    </div>
+                    <h4 class="text-[20px] font-bold font-onest text-white mb-2">Áudios de Bolso</h4>
+                    <p class="text-[#F5F6F0B3] text-[15px] leading-relaxed">Ouça as aulas enquanto dirige, treina ou vai
+                        para o trabalho.</p>
+                </div>
+
+                <!-- Bonus 4 -->
+                <div
+                    class="bg-[#0C0C0C] border border-[#222] rounded-2xl p-8 flex flex-col items-start hover:border-[#DED059]/40 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#DED059]/10 flex items-center justify-center text-[#DED059] mb-6">
+                        <i class="ph ph-tree-structure text-2xl"></i>
+                    </div>
+                    <h4 class="text-[20px] font-bold font-onest text-white mb-2">Estruturas Desenhadas</h4>
+                    <p class="text-[#F5F6F0B3] text-[15px] leading-relaxed">Modelos testados de início, meio e fim para
+                        ligações.</p>
+                </div>
+
+                <!-- Bonus 5 -->
+                <div
+                    class="bg-[#0C0C0C] border border-[#222] rounded-2xl p-8 flex flex-col items-start hover:border-[#DED059]/40 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#DED059]/10 flex items-center justify-center text-[#DED059] mb-6">
+                        <i class="ph ph-list-checks text-2xl"></i>
+                    </div>
+                    <h4 class="text-[20px] font-bold font-onest text-white mb-2">Checklist de Qualificação</h4>
+                    <p class="text-[#F5F6F0B3] text-[15px] leading-relaxed">Saiba exatamente as perguntas certas a
+                        fazer.</p>
+                </div>
+
+                <!-- Bonus 6 -->
+                <div
+                    class="bg-[#0C0C0C] border border-[#222] rounded-2xl p-8 flex flex-col items-start hover:border-[#DED059]/40 transition-colors">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-[#DED059]/10 flex items-center justify-center text-[#DED059] mb-6">
+                        <i class="ph ph-users-three text-2xl"></i>
+                    </div>
+                    <h4 class="text-[20px] font-bold font-onest text-white mb-2">Acesso à Comunidade</h4>
+                    <p class="text-[#F5F6F0B3] text-[15px] leading-relaxed">Troque experiências e tire dúvidas com a
+                        elite do tráfego.</p>
+                </div>
+            </div>
+
+            <!-- Acervo Confidencial -->
+            <div
+                class="max-w-4xl mx-auto bg-gradient-to-br from-[#111] to-[#0A0A0A] border border-[#333] rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Lock Icon Background -->
+                <i
+                    class="ph-fill ph-lock-key absolute -right-10 -bottom-10 text-[200px] text-white/5 rotate-[-15deg]"></i>
+
+                <h3 class="text-[14px] font-bold tracking-widest text-[#DED059] uppercase mb-2 font-onest">Bônus
+                    Exclusivo</h3>
+                <h2 class="text-3xl md:text-[34px] font-extrabold text-white mb-6 font-onest">
+                    ACERVO CONFIDENCIAL: <br><span class="degrade2">LIGAÇÕES REAIS GRAVADAS E ANALISADAS</span>
+                </h2>
+                <p class="text-[17px] text-gray-300 mb-10 max-w-2xl">
+                    Uma biblioteca viva onde a Nathalia analisa chamadas reais (com nomes preservados), apontando
+                    exatamente o que fazer e o que não fazer.
+                </p>
+
+                <div class="space-y-4 relative z-10">
+                    <div class="bg-[#1A1A1A] border border-[#333] rounded-xl p-5 flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-brand-green/20 flex items-center justify-center text-brand-green shrink-0 mt-1">
+                            <i class="ph-bold ph-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold mb-1">BOM EXEMPLO:</h4>
+                            <p class="text-gray-400 text-sm italic">“Ouça como esse vendedor contornou a objeção de
+                                preço
+                                sem dar desconto.”</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#1A1A1A] border border-[#333] rounded-xl p-5 flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-full bg-red-900/20 flex items-center justify-center text-red-500 shrink-0 mt-1">
+                            <i class="ph-bold ph-x"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-bold mb-1">A MELHORAR:</h4>
+                            <p class="text-gray-400 text-sm italic">“Veja como esse vendedor perdeu a venda ao não gerar
+                                conexão nos primeiros 2 minutos.”</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full max-w-lg mx-auto mt-16">
+                <a href="#checkout"
+                    class="btn-cta block w-full bg-[#111] hover:bg-[#222] border border-[#333] text-white text-center font-extrabold text-[17px] md:text-[19px] py-5 rounded-lg tracking-wide uppercase transition-colors">
+                    QUERO DOMINAR VENDAS POR LIGAÇÃO
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 & 7. Deliverables & Checkout Offer -->
+    <!-- 6 & 7. Deliverables & Checkout Offer -->
+    <section id="checkout" class="py-24 px-4 bg-[#050505] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <h2
+                class="text-3xl md:text-[42px] font-extrabold leading-tight mb-12 text-center max-w-4xl mx-auto font-onest text-white">
+                Garanta o seu acesso ao <br><b class="degrade2">Treinamento Voz que Converte</b>
+            </h2>
+
+
+
+            <div class="bg-neon2"></div>
+            <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch relative z-10">
+                <!-- Card 1: Pré-Venda (Active) -->
+                <div
+                    class="bg-gradient-to-br from-[#111] to-[#0A0A0A] p-8 md:p-10 rounded-3xl border-2 border-[#DED059] shadow-[0_0_30px_rgba(222,208,89,0.15)] flex flex-col relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 bg-[#DED059] text-black text-[12px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-bl-xl z-10">
+                        Lote Atual</div>
+
+                    <!-- Imagem Mockup -->
+                    <div class="w-full mb-6 mt-4 flex justify-center">
+                        <img src="img/banner do prçeo.PNG" alt="A Máquina de Clientes"
+                            class="w-full max-w-[280px] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
+                    </div>
+
+                    <h3 class="text-2xl font-bold font-onest text-white mb-2">Pré-Venda Especial</h3>
+                    <p class="text-gray-400 text-sm mb-6">Acesso completo com todos os bônus por um valor exclusivo
+                        antes do lançamento oficial.</p>
+                    <div class="mb-8 border-b border-[#222] pb-8">
+                        <p class="text-gray-400 font-bold mb-1"><s class="text-gray-500">De R$ 497</s></p>
+                        <h3 class="font-onest text-white">
+                            <span style="font-size: 24px;font-weight: bold">12x de</span>
+                            <span style="font-size: 54px;font-weight: 900; line-height: 1"
+                                class="degrade2">R$29,70</span>
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-2">ou R$ 297 à vista</p>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow">
+                        <li class="flex items-start gap-3"><i
+                                class="ph-fill ph-check-circle text-[#DED059] text-xl shrink-0 mt-0.5"></i><span
+                                class="text-gray-300">10 Módulos Completos</span></li>
+                        <li class="flex items-start gap-3"><i
+                                class="ph-fill ph-check-circle text-[#DED059] text-xl shrink-0 mt-0.5"></i><span
+                                class="text-gray-300">Arsenal de Conversão</span></li>
+                        <li class="flex items-start gap-3"><i
+                                class="ph-fill ph-check-circle text-[#DED059] text-xl shrink-0 mt-0.5"></i><span
+                                class="text-gray-300">Acervo Confidencial</span></li>
+                        <li class="flex items-start gap-3"><i
+                                class="ph-fill ph-check-circle text-[#DED059] text-xl shrink-0 mt-0.5"></i><span
+                                class="text-gray-300">Garantia de 7 dias</span></li>
+                    </ul>
+                    <a href="#"
+                        class="btn-cta w-full block bg-[#DED059] hover:bg-[#F8F8B4] text-black text-center font-extrabold text-[16px] py-4 rounded-xl uppercase tracking-wide shadow-lg shadow-[#DED059]/20 transition-colors">QUERO
+                        APROVEITAR A PRÉ-VENDA</a>
+                </div>
+                <!-- Card 2: Lote Oficial (Blocked) -->
+                <div
+                    class="bg-[#0C0C0C] p-8 md:p-10 rounded-3xl border border-[#222] flex flex-col relative overflow-hidden group">
+                    <div
+                        class="absolute inset-0 bg-black/60 backdrop-blur-[2px] z-20 flex flex-col items-center justify-center text-center p-6">
+                        <div
+                            class="w-16 h-16 rounded-full bg-[#222] flex items-center justify-center text-gray-400 mb-4 border border-[#333]">
+                            <i class="ph-fill ph-lock-key text-2xl"></i>
+                        </div>
+                        <h4 class="text-white font-bold text-lg mb-2">Desbloqueia em 15/08/2026</h4>
+                        <p class="text-gray-400 text-sm max-w-[250px]">Este lote só estará disponível após o
+                            término da pré-venda.</p>
+                    </div>
+                    <div class="opacity-40 flex flex-col flex-grow">
+                        <!-- Imagem Mockup -->
+                        <div class="w-full mb-6 mt-4 flex justify-center">
+                            <img src="img/banner do prçeo.PNG" alt="A Máquina de Clientes"
+                                class="w-full max-w-[280px] h-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
+                        </div>
+                        <h3 class="text-2xl font-bold font-onest text-gray-300 mb-2">Lote Oficial</h3>
+                        <p class="text-gray-500 text-sm mb-6">Acesso ao treinamento completo com o valor oficial de
+                            lançamento.</p>
+                        <div class="mb-8 border-b border-[#222] pb-8">
+                            <p class="text-gray-500 font-bold mb-1 invisible">De R$ 497</p>
+                            <h3 class="font-onest text-gray-300">
+                                <span style="font-size: 24px;font-weight: bold">12x de</span>
+                                <span style="font-size: 54px;font-weight: 900; line-height: 1">R$49,70</span>
+                            </h3>
+                            <p class="text-gray-500 text-sm mt-2">ou R$ 497 à vista</p>
+                        </div>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-start gap-3"><i
+                                    class="ph-fill ph-check-circle text-gray-500 text-xl shrink-0 mt-0.5"></i><span
+                                    class="text-gray-500">10 Módulos Completos</span></li>
+                            <li class="flex items-start gap-3"><i
+                                    class="ph-fill ph-check-circle text-gray-500 text-xl shrink-0 mt-0.5"></i><span
+                                    class="text-gray-500">Arsenal de Conversão</span></li>
+                            <li class="flex items-start gap-3"><i
+                                    class="ph-fill ph-check-circle text-gray-500 text-xl shrink-0 mt-0.5"></i><span
+                                    class="text-gray-500">Acervo Confidencial</span></li>
+                        </ul>
+                        <div
+                            class="w-full bg-[#111] text-gray-600 text-center font-extrabold text-[16px] py-4 rounded-xl uppercase tracking-wide border border-[#222]">
+                            AGUARDANDO ABERTURA</div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col items-center gap-4 w-full text-center mt-12 relative z-10">
+                <h2 class="text-[14px] font-semibold text-gray-400 flex items-center gap-2 justify-center">
+                    <i class="ph-fill ph-shield-check text-[#DED059] text-xl"></i> Compra 100% segura com garantia de 7
+                    dias
+                </h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quem é Nathalia -->
+    <section class="py-24 px-4 bg-[#050505] relative overflow-hidden">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+            <!-- Image Area -->
+            <div class="w-full md:w-5/12 flex justify-center relative">
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[400px] bg-[#DED059] blur-[120px] opacity-10 rounded-full">
+                </div>
+                <img src="img/foto nathalia.jpeg" alt="Nathalia"
+                    class="w-full max-w-[420px] rounded-2xl relative z-10 border border-[#222] shadow-2xl transition duration-500 object-cover aspect-[4/5]"
+                    onerror="this.src='https://via.placeholder.com/500x600/0B0B0B/DED059?text=Foto+Nathalia'">
+            </div>
+
+            <!-- Text Area -->
+            <div class="w-full md:w-7/12 text-left relative z-10">
+                <h2 class="text-3xl md:text-[42px] font-extrabold mb-8 font-onest text-white leading-tight">
+                    Quem é <br><span class="degrade2">Nathalia?</span>
+                </h2>
+
+                <div class="space-y-5 text-[#F5F6F0B3] text-[16px] md:text-[18px] leading-relaxed">
+                    <p class="font-bold text-white text-[18px] md:text-[20px]">
+                        Eu também achava que ligar era "coisa do passado".
+                    </p>
+                    <p>
+                        Me chamo Nathalia, tenho 24 anos e sou empresária. Há meses atuo nas trincheiras do modelo After
+                        Pay — onde o cliente recebe o produto primeiro e o pagamento só acontece depois. É o modelo mais
+                        arriscado e lucrativo do mercado digital.
+                    </p>
+                    <p>
+                        Sabe como eu consegui faturar alto e blindar minha operação contra calotes, mesmo recebendo por
+                        último? Pegando o telefone. Foi conversando de verdade com cada pessoa, entendendo dores e
+                        gerando confiança absoluta, que o jogo virou.
+                    </p>
+                    <div class="border-l-4 border-[#DED059] pl-5 py-2 mt-8">
+                        <p class="italic text-gray-300 text-[17px] md:text-[19px] font-medium leading-snug">
+                            "A IA otimiza o tempo, mas é a conexão humana que otimiza o seu bolso."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FAQ Accordion -->
+    <section class="py-24 px-4 bg-[#050505] border-t border-brand-border/30">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-[42px] font-extrabold mb-4 font-onest"><b class="degrade2">Perguntas
+                        Frequentes</b></h2>
+                <p class="text-[18px] text-gray-400">Ficou com alguma dúvida? <strong class="text-white">A resposta pode
+                        estar aqui.</strong></p>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div
+                    class="bg-brand-card border border-brand-border rounded-xl overflow-hidden faq-item cursor-pointer hover:border-[#DED059]/40 transition">
+                    <div class="px-6 py-5 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-lg font-onest">O treinamento é para quem está começando no X1?</h4>
+                        <i class="ph ph-plus text-[#DED059] text-xl accordion-icon"></i>
+                    </div>
+                    <div class="px-6 accordion-content text-[#F5F6F0B3] leading-relaxed border-t border-brand-border/0">
+                        Sim. O método Voz que Converte foi desenhado tanto para quem já trabalha como closer e quer
+                        aumentar a conversão, quanto para quem está dando os primeiros passos nas vendas por telefone.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div
+                    class="bg-brand-card border border-brand-border rounded-xl overflow-hidden faq-item cursor-pointer hover:border-[#DED059]/40 transition">
+                    <div class="px-6 py-5 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-lg font-onest">Como terei acesso ao treinamento?</h4>
+                        <i class="ph ph-plus text-[#DED059] text-xl accordion-icon"></i>
+                    </div>
+                    <div class="px-6 accordion-content text-[#F5F6F0B3] leading-relaxed border-t border-brand-border/0">
+                        O acesso é imediato e 100% online. Assim que a sua inscrição for confirmada, você receberá o
+                        login e senha no seu e-mail para acessar a área de membros exclusiva.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div
+                    class="bg-brand-card border border-brand-border rounded-xl overflow-hidden faq-item cursor-pointer hover:border-[#DED059]/40 transition">
+                    <div class="px-6 py-5 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-lg font-onest">Por quanto tempo terei acesso ao material?</h4>
+                        <i class="ph ph-plus text-[#DED059] text-xl accordion-icon"></i>
+                    </div>
+                    <div class="px-6 accordion-content text-[#F5F6F0B3] leading-relaxed border-t border-brand-border/0">
+                        Você terá acesso completo a todos os módulos, acervo confidencial e arsenal de conversão por 1
+                        ano inteiro, podendo assistir quantas vezes quiser.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div
+                    class="bg-brand-card border border-brand-border rounded-xl overflow-hidden faq-item cursor-pointer hover:border-[#DED059]/40 transition">
+                    <div class="px-6 py-5 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-lg font-onest">E se eu não gostar do treinamento?</h4>
+                        <i class="ph ph-plus text-[#DED059] text-xl accordion-icon"></i>
+                    </div>
+                    <div class="px-6 accordion-content text-[#F5F6F0B3] leading-relaxed border-t border-brand-border/0">
+                        Você tem uma garantia incondicional de 7 dias. Se por qualquer motivo achar que o Voz que
+                        Converte não é para você, basta enviar um e-mail e devolveremos 100% do seu investimento. Sem
+                        letras miúdas.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Footer CTA & Footer -->
+    <section class="py-24 px-4 bg-[#050505] text-center border-t border-brand-border/30">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-[42px] font-extrabold mb-8 leading-tight font-onest">
+                Você a um passo de <br>
+                <b class="degrade2">dominar o fechamento por ligação.</b>
+            </h2>
+            <p class="text-[18px] text-[#F5F6F0B3] mb-12 leading-relaxed">
+                Agora é com você. Se você chegou até aqui, significa que deseja transformar suas ligações em vendas
+                reais. Venha dominar a técnica X1 com o método testado e validado no campo de batalha, com total
+                garantia de satisfação.
+            </p>
+
+            <a href="#checkout"
+                class="btn-cta inline-block w-full max-w-md bg-[#DED059] hover:bg-[#F8F8B4] text-black text-center font-extrabold text-[16px] py-5 rounded-xl uppercase tracking-wide shadow-lg shadow-[#DED059]/20 transition-colors">
+                QUERO DOMINAR VENDAS POR TELEFONE
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-[#050505] py-10 px-4 text-center border-t border-brand-border opacity-70">
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <p class="text-gray-500 text-sm mb-4">
+                Voz que Converte© é uma marca registrada
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
+                <a href="#" class="hover:text-white transition">Termos de Uso</a> &bull;
+                <a href="#" class="hover:text-white transition">Política de Privacidade</a> &bull;
+                <a href="#" class="hover:text-white transition">Considerações Importantes</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Countdown Timer Logic - Alvo: 15 de Agosto
+        const countDownDate = new Date("Aug 15, 2026 23:59:59").getTime();
+        const countdownEl = document.getElementById("countdown");
+        const updateCountdown = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.innerHTML = `
+                <div class="day flex flex-col items-center leading-none"><span class="num tracking-tighter">${days}</span><span class="word text-[10px] font-bold mt-1 tracking-widest text-black/70">DIAS</span></div>
+                <span class="text-xl self-start mt-1">.</span>
+                <div class="hour flex flex-col items-center leading-none"><span class="num tracking-tighter">${hours}</span><span class="word text-[10px] font-bold mt-1 tracking-widest text-black/70">HRS</span></div>
+                <span class="text-xl self-start mt-1">.</span>
+                <div class="min flex flex-col items-center leading-none"><span class="num tracking-tighter">${minutes}</span><span class="word text-[10px] font-bold mt-1 tracking-widest text-black/70">MIN</span></div>
+                <span class="text-xl self-start mt-1">.</span>
+                <div class="sec flex flex-col items-center leading-none"><span class="num tracking-tighter">${seconds}</span><span class="word text-[10px] font-bold mt-1 tracking-widest text-black/70">SEG</span></div>
+            `;
+
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                countdownEl.innerHTML = "0 DIAS ”¢ 0 HRS ”¢ 0 MIN ”¢ 0 SEG";
+            }
+        }, 1000);
+
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('.accordion-icon');
+
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.querySelector('.accordion-content').classList.remove('active');
+                        otherItem.querySelector('.accordion-content').classList.remove('border-t-brand-border/30');
+                        otherItem.querySelector('.accordion-icon').classList.remove('active');
+                        otherItem.querySelector('.accordion-icon').classList.replace('ph-minus', 'ph-plus');
+                    }
+                });
+
+                // Toggle current
+                content.classList.toggle('active');
+                if (content.classList.contains('active')) {
+                    content.classList.add('border-t-brand-border/30');
+                    icon.classList.add('active');
+                    icon.classList.replace('ph-plus', 'ph-minus');
+                } else {
+                    content.classList.remove('border-t-brand-border/30');
+                    icon.classList.remove('active');
+                    icon.classList.replace('ph-minus', 'ph-plus');
+                }
+            });
+        });
+
+        // Modules Carousel Scroll Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('modules-carousel');
+            const btnPrev = document.getElementById('btnPrevModule');
+            const btnNext = document.getElementById('btnNextModule');
+
+            if (btnPrev && btnNext && carousel) {
+                // Scroll 1 card width + gap (approx 370px)
+                btnPrev.addEventListener('click', () => {
+                    carousel.scrollBy({ left: -370, behavior: 'smooth' });
+                });
+                btnNext.addEventListener('click', () => {
+                    carousel.scrollBy({ left: 370, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
