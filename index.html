@@ -85,7 +85,7 @@
 
         /* Gradient Text (.degrade2 in source) */
         .degrade2 {
-            background: linear-gradient(136deg, #C04C03 0%, #DED059 34.6%, #F8F8B4 75%, #E7E7DA 100%);
+            background: linear-gradient(136deg, #E7E7DA 0%, #F8F8B4 25%, #DED059 65.4%, #C04C03 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -259,11 +259,20 @@
 
     <!-- 1. Header / Top Bar -->
     <div class="bg-topbar py-2 px-4 z-40 relative shadow-lg">
-        <div class="max-w-3xl mx-auto flex items-center justify-between text-black font-extrabold uppercase">
+        <div
+            class="max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-center md:justify-between text-black font-extrabold uppercase">
+            <!-- Mobile Text -->
+            <div class="text-center leading-tight block md:hidden mb-1" style="font-family: 'Onest', sans-serif;">
+                <div class="text-[16px] font-black tracking-wide">LOTE PROMOCIONAL</div>
+                <div class="text-[13px] font-bold tracking-tight">A OFERTA ENCERRA EM:</div>
+            </div>
+
+            <!-- Desktop Text -->
             <div class="text-right leading-tight hidden md:block" style="font-family: 'Onest', sans-serif;">
                 <span style="font-size: 18px">LOTE PROMOCIONAL</span><br>
                 <span style="font-size: 14px" class="font-bold">A OFERTA ENCERRA EM:</span>
             </div>
+
             <div class="countdown flex items-center justify-center md:justify-end gap-3 text-3xl font-black mx-auto md:mx-0 w-full md:w-auto"
                 id="countdown">
                 <div class="day flex flex-col items-center leading-none"><span
@@ -285,8 +294,68 @@
         </div>
     </div>
 
-    <!-- 2. Hero Section -->
-    <section class="relative pt-8 pb-16 md:pt-12 md:pb-20 px-4 lg:px-8 bg-cover bg-center"
+    <!-- 2. Mobile Hero Section -->
+    <section class="block md:hidden bg-[#050505] text-white pb-12 relative overflow-hidden" id="hero-mobile">
+
+        <!-- Header Banner Container Box -->
+        <div class="relative w-full overflow-hidden shadow-2xl mb-8 min-h-[220px] bg-cover"
+            style="background-image: url('img/capa%20banner%20nathalia.PNG'); background-position: 70% top;">
+
+            <!-- Overlay to blend the left side for the logo -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent z-0"></div>
+
+            <!-- Diagonal Ribbon Tag "PRE-VENDA" (Top Left Corner of Banner) -->
+            <div class="absolute top-0 left-0 w-[140px] h-[140px] overflow-hidden z-20 pointer-events-none">
+                <div
+                    class="absolute top-[22px] left-[-38px] w-[160px] bg-[#DED059] text-black font-extrabold text-[10px] tracking-wider uppercase text-center py-1 font-onest shadow-md -rotate-45 border-b border-black/20">
+                    PRE-VENDA
+                </div>
+            </div>
+
+            <!-- Left Side: Logo Image -->
+            <div class="absolute top-1/2 left-5 -translate-y-1/2 z-10 w-[60%] flex items-center justify-start">
+                <img src="img/logo.PNG" alt="Voz que Converte Logo"
+                    class="w-full max-w-[190px] object-contain drop-shadow-lg">
+            </div>
+        </div>
+
+        <div class="px-4">
+            <!-- Main Headline -->
+            <h1
+                class="text-center font-onest text-[32px] sm:text-[36px] font-extrabold leading-[1.18] mb-5 tracking-tight text-white">
+                Aprenda o método que <b class="degrade2">converte ligações em vendas.</b>
+            </h1>
+
+            <!-- Subheadline Paragraph -->
+            <p
+                class="text-center text-[15px] sm:text-[16px] text-[#F5F6F0B3] mb-6 leading-relaxed max-w-[400px] mx-auto font-sans">
+                A automação traz o lead, mas é a sua voz que fecha a venda. Um método validado para transformar contatos
+                frios em clientes fiéis — sem scripts engessados, sem pressão barata. Apenas conversas reais que
+                convertem (e reduzem a inadimplência).
+            </p>
+
+            <!-- CTA Button -->
+            <div class="w-full max-w-[420px] mx-auto mb-4">
+                <a href="#checkout"
+                    class="btn-cta flex items-center justify-center w-full bg-brand-green hover:bg-brand-greenHover text-white text-center font-extrabold text-[15px] sm:text-[16px] min-h-[64px] rounded-xl tracking-wide shadow-lg shadow-brand-green/30 uppercase font-onest">
+                    QUERO DOMINAR VENDAS POR LIGAÇÃO
+                </a>
+            </div>
+
+            <!-- Guarantee Line -->
+            <div class="flex items-center justify-center gap-2 text-[13px] text-gray-400 font-medium mb-6 text-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#DED059" viewBox="0 0 256 256">
+                    <path
+                        d="M208,40H48A16,16,0,0,0,32,56v58.77c0,89.61,75.82,119.34,91,124.39a15.53,15.53,0,0,0,10,0c15.2-5.05,91-34.78,91-124.39V56A16,16,0,0,0,208,40Zm-80,183c-13.87-4.83-75-32.9-75-108.2V56H128Z">
+                    </path>
+                </svg>
+                <span>Garantia de 7 dias · Acesso Imediato</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Desktop Hero Section -->
+    <section class="hidden md:block relative pt-8 pb-16 md:pt-12 md:pb-20 px-4 lg:px-8 bg-cover bg-center"
         style="background-image: url('img/capa%20banner%20nathalia.PNG');" id="hero">
         <!-- Corner Ribbon -->
         <div class="ribbon hidden md:block"></div>
@@ -301,7 +370,7 @@
 
                 <h1
                     class="text-[40px] md:text-5xl lg:text-[56px] font-extrabold leading-[1.1] mb-6 tracking-tight font-onest">
-                    Aprenda o método que converte ligações em <b class="degrade2">vendas.</b>
+                    Aprenda o método que <b class="degrade2">converte ligações em vendas.</b>
                 </h1>
 
 
@@ -1132,7 +1201,7 @@
                                 class="ph-fill ph-check-circle text-[#DED059] text-xl shrink-0 mt-0.5"></i><span
                                 class="text-gray-300">Garantia de 7 dias</span></li>
                     </ul>
-                    <a href="#"
+                    <a href="https://pay.hub.la/drDhawUevs7B0kQc18uF" target="_blank"
                         class="btn-cta w-full block bg-[#DED059] hover:bg-[#F8F8B4] text-black text-center font-extrabold text-[16px] py-4 rounded-xl uppercase tracking-wide shadow-lg shadow-[#DED059]/20 transition-colors">QUERO
                         APROVEITAR A PRÉ-VENDA</a>
                 </div>
