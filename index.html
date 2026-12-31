@@ -222,19 +222,17 @@ footer .brand{font-weight:600;font-size:18px;letter-spacing:-.03em;text-decorati
 footer{color:#b9cae4;padding:30px var(--pad) 44px;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;font-size:15px}
 .bar{display:none}
 
-.para{display:none}
 @media(max-width:860px){
 .for,.obj,.offer,.bio,.faq{grid-template-columns:minmax(0,1fr)}
 .shot{padding:5svh var(--pad) 212px}.step{grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(16px,3svh,30px)}
 .step .huge{margin:0;font-size:clamp(40px,min(13.4vw,8svh),76px)}.open .huge,.close .huge{font-size:clamp(42px,14vw,84px)}
 .prop{width:min(86%,350px,42svh)}.pile{height:min(36svh,340px)}.slip{padding:14px 16px;font-size:17px}.chat{min-height:min(36svh,340px);border-radius:24px}.chat header{padding:10px 16px}.chat>div{padding:14px;gap:8px}.msg{font-size:16px;padding:9px 13px}.ad i{aspect-ratio:1/.72}.ad div{padding:14px;font-size:16px}
 .more{bottom:88px;font-size:15px;padding:9px 17px}.rails{bottom:142px;grid-template-columns:1fr 1fr 1fr 56px}.rails:before,.rails:after{width:calc(100% - 56px)}.rails button{font-size:14px}
-:root{--passo:60svh}html{scroll-snap-type:y proximity}
-.para{display:block;position:absolute;left:0;width:1px;height:1px;top:calc(var(--i)*var(--passo));scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+:root{--passo:68svh}
 .trip{height:calc(100svh + 5*var(--passo))}.belief{height:calc(100svh + 2*var(--passo))}.talk{--her:min(53svh,122vw)}.talk .her,.talk .her+cite{bottom:76px}.talk .her+cite{padding-bottom:12px;font-size:14px;line-height:1.3;width:calc(var(--her)*.58);margin:auto;text-wrap:balance}
 .say2{position:absolute;inset:6.5svh var(--pad) auto;display:flex;flex-direction:column;gap:1.4svh}.say2 p,.say2 p:first-child,.say2 p:last-child{position:static;max-width:none;font-size:clamp(33px,min(11.2vw,6svh),84px)}
 .tag{left:calc(50% + var(--mx)*1vw);bottom:calc(76px + var(--y)*var(--her));font-size:clamp(16px,4.3vw,26px)}.tag.sold{font-size:clamp(23px,6.6vw,46px)}
-.arch{height:calc(100svh + 9*var(--passo))}.board{padding:5svh var(--pad) 98px}.arch-top{display:block}.arch-top p{margin-top:8px;font-size:16px;line-height:1.4}
+.arch{height:calc(100svh + 9*52svh)}.board{padding:5svh var(--pad) 98px}.arch-top{display:block}.arch-top p{margin-top:8px;font-size:16px;line-height:1.4}
 .mod li{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px}.mod .huge{font-size:clamp(38px,12.2vw,84px)}
 .acts{font-size:14px;gap:6px}.acts span{flex:1!important}.acts span:nth-child(2){text-align:center}.acts span:last-child{text-align:right}.segs{height:84px}
 .offer>.huge{font-size:clamp(42px,13vw,84px)}.deal .btn{width:100%}.price{font-size:clamp(108px,38vw,220px)}.guard{margin-left:0}.sheet{transform:rotate(1.5deg)}.sheet.guard{transform:rotate(-1.5deg)}
@@ -530,15 +528,20 @@ step(t0);let par=0;requestAnimationFrame(function f(n){if(!near)t0=n;else if(!sm
 const picks=$$('.pick button'),replies=$$('.reply>div');
 picks.forEach((b,i)=>b.onclick=()=>{picks.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));replies.forEach((x,j)=>x.hidden=i!==j)});
 
-/* celular: a rolagem é a do próprio aparelho; cada cena tem um ponto de parada (scroll-snap) e o script só lê a posição */
+/* celular: a rolagem é a do próprio aparelho; sem nenhuma parada forçada. O script só lê a posição e,
+   numa deslizada forte, mostra as cenas em sequência em vez de pular */
 const cel=matchMedia('(max-width:860px)');
-function paradas(sec,n){for(let i=0;i<n;i++){const e=document.createElement('i');e.className='para';e.style.setProperty('--i',i);sec.append(e)}}
-const cena=(y,size,n)=>Math.max(0,Math.min(n-1,cel.matches?Math.round(y/size*(n-1)):Math.floor(y/size*n)));
+function ritmo(sec,de_novo){let ult=0,t=0;const f=(i,at)=>{
+ clearTimeout(t);const q=sec.getBoundingClientRect();
+ if(!cel.matches||f.ja||at<0||i===at||q.bottom<0||q.top>innerHeight){f.ja=false;return i}
+ const agora=performance.now(),falta=220-(agora-ult);if(falta>0){t=setTimeout(de_novo,falta);return at}
+ ult=agora;const n=at+Math.sign(i-at);if(n!==i)t=setTimeout(de_novo,220);return n};return f}
+const cena=(y,size,n)=>Math.max(0,Math.min(n-1,cel.matches?Math.floor(y/size*(n-1)+.68):Math.floor(y/size*n)));
 const alvo=(i,size,n)=>cel.matches?size*i/(n-1):size*(i+.5)/n;
 
 /* frase: ela no centro, as falas entram pelos lados e as duvidas do cliente caem, sao resolvidas e viram venda */
-{const sec=$('.belief'),talk=$('.talk'),says=$$('.say2'),tags=$$('.tag:not(.sold)'),sold=$('.sold');let at=-2,top=0,size=1;paradas(sec,says.length);
-const pick=()=>{const y=scrollY-top,i=y<-innerHeight*.45?-1:cena(y,size,says.length);if(i===at)return;at=i;talk.classList.toggle('up',i>=0);
+{const sec=$('.belief'),talk=$('.talk'),says=$$('.say2'),tags=$$('.tag:not(.sold)'),sold=$('.sold');let at=-2,top=0,size=1;const passo=ritmo(sec,()=>pick());
+const pick=()=>{const y=scrollY-top,i=passo(y<-innerHeight*.45?-1:cena(y,size,says.length),at);if(i===at)return;at=i;talk.classList.toggle('up',i>=0);
 says.forEach((x,n)=>x.classList.toggle('on',n===i));tags.forEach(x=>{x.classList.toggle('on',i===0||i===1);x.classList.toggle('done',i===1);x.classList.toggle('off',i===2)});sold.classList.toggle('on',i===2)};
 addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{top=sec.getBoundingClientRect().top+scrollY;size=sec.offsetHeight-talk.offsetHeight;pick()}).observe(document.body)}
 
@@ -546,10 +549,10 @@ addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{top=sec.g
 {const arch=$('#modulos'),board=$('.board'),items=$$('.mod li'),wash=$$('.wash i'),acts=$$('.acts span'),segs=$('.segs'),N=items.length;
 items.forEach((x,m)=>{const b=document.createElement('button');b.setAttribute('aria-label','Módulo '+(m+1)+': '+x.querySelector('h3').textContent);
 b.innerHTML=Array.from({length:7},(_,n)=>{const q=m*7+n;return '<i style="--n:'+n+';--h:'+Math.round(24+76*Math.abs(Math.sin(q*1.9)*Math.cos(q*.43+.6)))+'%"></i>'}).join('');
-b.onclick=()=>{measure();scrollTo({top:start+alvo(m,size,N),behavior:'instant'})};segs.append(b)});
-paradas(arch,N);const bars=[...segs.children];let at=-1,start=0,size=1;
+b.onclick=()=>{measure();passo.ja=true;scrollTo({top:start+alvo(m,size,N),behavior:'instant'})};segs.append(b)});
+const passo=ritmo(arch,()=>pick());const bars=[...segs.children];let at=-1,start=0,size=1;
 const measure=()=>{start=arch.getBoundingClientRect().top+scrollY;size=arch.offsetHeight-board.offsetHeight};
-const pick=()=>{const i=cena(scrollY-start,size,N);if(i===at)return;at=i;const act=i<2?0:i<8?1:2;
+const pick=()=>{const i=passo(cena(scrollY-start,size,N),at);if(i===at)return;at=i;const act=i<2?0:i<8?1:2;
 [items,bars].forEach(l=>l.forEach((x,n)=>{x.classList.toggle('on',n===i);x.classList.toggle('past',n<i)}));bars.forEach((x,n)=>x.setAttribute('aria-current',n===i?'step':'false'));
 wash.forEach((x,n)=>x.classList.toggle('on',n<=act));acts.forEach((x,n)=>x.classList.toggle('on',n===act));board.classList.toggle('lit',act>0)};
 addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{measure();pick()}).observe(document.body);measure();pick()}
@@ -559,14 +562,14 @@ if('IntersectionObserver'in window){const seen=new Set,bar=$('#bar');const o=new
 
 /* custo da mensagem ignorada: a rolagem escolhe a cena, o CSS anima a troca */
 {const trip=$('#custo'),view=$('.view'),shots=$$('.shot'),tints=$$('.tint i'),rails=$('.rails'),dots=$$('.rails button'),N=shots.length,more=$('.more span');
-const BG=['#06152f','#2347c5','#b9defa','#d4dbe5','#a6afbd','#06152f'];let at=-1,start=0,size=1;paradas(trip,N);
+const BG=['#06152f','#2347c5','#b9defa','#d4dbe5','#a6afbd','#06152f'];let at=-1,start=0,size=1;const passo=ritmo(trip,()=>pick());
 const measure=()=>{start=trip.getBoundingClientRect().top+scrollY;size=trip.offsetHeight-view.offsetHeight};
-const pick=()=>{const i=cena(scrollY-start,size,N);if(i===at)return;at=i;
+const pick=()=>{const i=passo(cena(scrollY-start,size,N),at);if(i===at)return;at=i;
 shots.forEach((x,n)=>{x.classList.toggle('on',n===i);x.classList.toggle('past',n<i)});tints.forEach((x,n)=>x.classList.toggle('on',n<=i));
 const mid=i>0&&i<N-1;rails.classList.toggle('on',mid);
 if(mid){rails.classList.toggle('pale',i===1);rails.style.setProperty('--bg',BG[i]);rails.style.setProperty('--f',(i-1)/3)}
 dots.forEach((b,n)=>{b.classList.toggle('on',i>n);b.setAttribute('aria-current',i===n+1?'step':'false')});more.textContent=i===N-1?'Continue rolando':'Role para baixo'};
-dots.forEach((b,n)=>b.onclick=()=>{measure();scrollTo({top:start+alvo(n+1,size,N),behavior:'instant'})});
+dots.forEach((b,n)=>b.onclick=()=>{measure();passo.ja=true;scrollTo({top:start+alvo(n+1,size,N),behavior:'instant'})});
 addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{measure();pick()}).observe(document.body);measure();pick()}
 
 /* luz da abertura (igual a V9) */
