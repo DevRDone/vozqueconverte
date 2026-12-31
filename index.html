@@ -231,6 +231,14 @@ footer{color:#b9cae4;padding:30px var(--pad) 44px;display:flex;flex-wrap:wrap;ga
 :root{--passo:68svh}
 .trip{height:calc(100svh + 5*var(--passo))}.belief{height:calc(100svh + 2*var(--passo))}.talk{--her:min(53svh,122vw)}.talk .her,.talk .her+cite{bottom:76px}.talk .her+cite{padding-bottom:12px;font-size:14px;line-height:1.3;width:calc(var(--her)*.58);margin:auto;text-wrap:balance}
 .say2{position:absolute;inset:6.5svh var(--pad) auto;display:flex;flex-direction:column;gap:1.4svh}.say2 p,.say2 p:first-child,.say2 p:last-child{position:static;max-width:none;font-size:clamp(33px,min(11.2vw,6svh),84px)}
+/* no celular a frase usa o mesmo ritmo das outras cenas: percurso curto, sem espera, ela parada */
+.say2 p:first-child{transform:translateX(-26vw)}.say2 p:last-child{transform:translateX(26vw)}.say2.on p:first-child,.say2.on p:last-child{transform:none}
+.talk .say2 p{transition:transform .2s ease-in,opacity .15s linear!important}
+.talk .say2.on p{transition:transform .5s cubic-bezier(.16,.9,.25,1) .06s,opacity .22s linear .06s!important}.talk .say2.on p:last-child{transition-delay:.12s!important}
+.talk .her{transform:none;transition:none!important}
+.tag{transform:translate(-50%,-16svh) rotate(calc(var(--r)*-2))}.tag.off{transform:translate(-50%,14svh) rotate(calc(var(--r)*2))}
+.talk .tag{transition:transform .2s ease-in,opacity .15s linear!important}
+.talk .tag.on{transition:transform .45s cubic-bezier(.16,.9,.25,1) calc(.08s + var(--n)*45ms),opacity .16s linear calc(.08s + var(--n)*45ms),background .15s linear calc(var(--n)*40ms),color .15s linear calc(var(--n)*40ms)!important}
 .tag{left:calc(50% + var(--mx)*1vw);bottom:calc(76px + var(--y)*var(--her));font-size:clamp(16px,4.3vw,26px)}.tag.sold{font-size:clamp(23px,6.6vw,46px)}
 .arch{height:calc(100svh + 9*52svh)}.board{padding:5svh var(--pad) 98px}.arch-top{display:block}.arch-top p{margin-top:8px;font-size:16px;line-height:1.4}
 .mod li{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px}.mod .huge{font-size:clamp(38px,12.2vw,84px)}
@@ -533,6 +541,7 @@ picks.forEach((b,i)=>b.onclick=()=>{picks.forEach((x,j)=>x.setAttribute('aria-pr
 const cel=matchMedia('(max-width:860px)');
 function ritmo(sec,de_novo){let ult=0,t=0;const f=(i,at)=>{
  clearTimeout(t);const q=sec.getBoundingClientRect();
+ if(cel.matches&&at<0&&i>0&&q.bottom>0){ult=performance.now();t=setTimeout(de_novo,220);return 0}
  if(!cel.matches||f.ja||at<0||i===at||q.bottom<0||q.top>innerHeight){f.ja=false;return i}
  const agora=performance.now(),falta=220-(agora-ult);if(falta>0){t=setTimeout(de_novo,falta);return at}
  ult=agora;const n=at+Math.sign(i-at);if(n!==i)t=setTimeout(de_novo,220);return n};return f}
@@ -541,7 +550,7 @@ const alvo=(i,size,n)=>cel.matches?size*i/(n-1):size*(i+.5)/n;
 
 /* frase: ela no centro, as falas entram pelos lados e as duvidas do cliente caem, sao resolvidas e viram venda */
 {const sec=$('.belief'),talk=$('.talk'),says=$$('.say2'),tags=$$('.tag:not(.sold)'),sold=$('.sold');let at=-2,top=0,size=1;const passo=ritmo(sec,()=>pick());
-const pick=()=>{const y=scrollY-top,i=passo(y<-innerHeight*.45?-1:cena(y,size,says.length),at);if(i===at)return;at=i;talk.classList.toggle('up',i>=0);
+const pick=()=>{const y=scrollY-top,i=passo(y<-innerHeight*(cel.matches?.8:.45)?-1:cena(y,size,says.length),at);if(i===at)return;at=i;talk.classList.toggle('up',i>=0);
 says.forEach((x,n)=>x.classList.toggle('on',n===i));tags.forEach(x=>{x.classList.toggle('on',i===0||i===1);x.classList.toggle('done',i===1);x.classList.toggle('off',i===2)});sold.classList.toggle('on',i===2)};
 addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{top=sec.getBoundingClientRect().top+scrollY;size=sec.offsetHeight-talk.offsetHeight;pick()}).observe(document.body)}
 
