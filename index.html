@@ -527,9 +527,36 @@ requestAnimationFrame(function f(n){if(near)step(n);else t0=n;requestAnimationFr
 const picks=$$('.pick button'),replies=$$('.reply>div');
 picks.forEach((b,i)=>b.onclick=()=>{picks.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));replies.forEach((x,j)=>x.hidden=i!==j)});
 
+/* celular: nas telas presas, cada deslizada anda uma cena. Quem chega embalado para na primeira
+   (ou na última, se vem de baixo), e depois da última a rolagem volta ao normal. No computador nada muda. */
+let dedo=false,embalo=false,quieto=0;
+const parou=()=>{clearTimeout(quieto);quieto=setTimeout(()=>embalo=false,160)};
+addEventListener('touchstart',()=>{dedo=true;embalo=false},{passive:true,capture:true});
+['touchend','touchcancel'].forEach(k=>addEventListener(k,e=>{if(!e.touches.length){dedo=false;embalo=true;parou()}},{passive:true,capture:true}));
+addEventListener('click',()=>embalo=false,true);
+function passos(sec,N,geo,pick){
+ let i=null,fora=null,sx=0,sy=0,modo='';
+ const pos=n=>{const[a,b]=geo();return Math.round(a+b*n/(N-1))},ir=n=>{i=n;const y=pos(n);if(Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'});pick()};
+ const ver=()=>{
+  const y=scrollY,[a,b]=geo(),d=y<a-2?-1:y>a+b+2?1:0;
+  if(innerWidth>860||!dedo&&!embalo){i=null;fora=d;return}
+  if(embalo)parou();
+  if(d&&!(embalo&&i!==null)&&!(embalo&&fora===-d)){fora=d;i=null;return}
+  if(i===null)i=fora===-1?0:fora===1?N-1:Math.max(0,Math.min(N-1,Math.floor((y-a)/b*N)));
+  fora=0;if(embalo&&!dedo)ir(i)};
+ addEventListener('scroll',ver,{passive:true});
+ sec.addEventListener('touchstart',e=>{modo=e.touches.length>1?'solto':'';sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+  const[a,b]=geo(),y=scrollY;if(innerWidth>860||y<a-2||y>a+b+2){modo='solto';i=null}else if(i===null)i=Math.max(0,Math.min(N-1,Math.floor((y-a)/b*N)))},{passive:true});
+ sec.addEventListener('touchmove',e=>{
+  if(modo==='solto'||e.touches.length>1)return;const dy=sy-e.touches[0].clientY,dx=sx-e.touches[0].clientX,s=dy>0?1:-1;
+  if(!modo){if(!dy&&!dx)return;if(i+s<0||i+s>=N){modo='solto';return}modo='meu'}
+  if(e.cancelable)e.preventDefault();
+  if(modo==='meu'&&Math.abs(dy)>22&&Math.abs(dy)>Math.abs(dx)){modo='feito';if(i+s>=0&&i+s<N)ir(i+s)}},{passive:false});
+ const f=n=>i===null?n:i;f.solta=()=>{i=null};return f}
+
 /* frase: ela no centro, as falas entram pelos lados e as duvidas do cliente caem, sao resolvidas e viram venda */
-{const sec=$('.belief'),talk=$('.talk'),says=$$('.say2'),tags=$$('.tag:not(.sold)'),sold=$('.sold');let at=-2,top=0,size=1;
-const pick=()=>{const y=scrollY-top,i=y<-innerHeight*.45?-1:Math.max(0,Math.min(says.length-1,Math.floor(y/size*says.length)));if(i===at)return;at=i;talk.classList.toggle('up',i>=0);
+{const sec=$('.belief'),talk=$('.talk'),says=$$('.say2'),tags=$$('.tag:not(.sold)'),sold=$('.sold');let at=-2,top=0,size=1;const passo=passos(sec,says.length,()=>[top,size],()=>pick());
+const pick=()=>{const y=scrollY-top;let i=y<-innerHeight*.45?-1:Math.max(0,Math.min(says.length-1,Math.floor(y/size*says.length)));if(y>=-2)i=passo(i);if(i===at)return;at=i;talk.classList.toggle('up',i>=0);
 says.forEach((x,n)=>x.classList.toggle('on',n===i));tags.forEach(x=>{x.classList.toggle('on',i===0||i===1);x.classList.toggle('done',i===1);x.classList.toggle('off',i===2)});sold.classList.toggle('on',i===2)};
 addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{top=sec.getBoundingClientRect().top+scrollY;size=sec.offsetHeight-innerHeight;pick()}).observe(document.body)}
 
@@ -537,10 +564,10 @@ addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{top=sec.g
 {const arch=$('#modulos'),board=$('.board'),items=$$('.mod li'),wash=$$('.wash i'),acts=$$('.acts span'),segs=$('.segs'),N=items.length;
 items.forEach((x,m)=>{const b=document.createElement('button');b.setAttribute('aria-label','Módulo '+(m+1)+': '+x.querySelector('h3').textContent);
 b.innerHTML=Array.from({length:7},(_,n)=>{const q=m*7+n;return '<i style="--n:'+n+';--h:'+Math.round(24+76*Math.abs(Math.sin(q*1.9)*Math.cos(q*.43+.6)))+'%"></i>'}).join('');
-b.onclick=()=>{measure();scrollTo({top:start+size*(m+.5)/N,behavior:'instant'})};segs.append(b)});
+b.onclick=()=>{measure();scrollTo({top:start+size*(m+.5)/N,behavior:'instant'});passo.solta();pick()};segs.append(b)});
 const bars=[...segs.children];let at=-1,start=0,size=1;
-const measure=()=>{start=arch.getBoundingClientRect().top+scrollY;size=arch.offsetHeight-board.offsetHeight};
-const pick=()=>{const i=Math.max(0,Math.min(N-1,Math.floor((scrollY-start)/size*N)));if(i===at)return;at=i;const act=i<2?0:i<8?1:2;
+const measure=()=>{start=arch.getBoundingClientRect().top+scrollY;size=arch.offsetHeight-board.offsetHeight};const passo=passos(arch,N,()=>[start,size],()=>pick());
+const pick=()=>{const i=passo(Math.max(0,Math.min(N-1,Math.floor((scrollY-start)/size*N))));if(i===at)return;at=i;const act=i<2?0:i<8?1:2;
 [items,bars].forEach(l=>l.forEach((x,n)=>{x.classList.toggle('on',n===i);x.classList.toggle('past',n<i)}));bars.forEach((x,n)=>x.setAttribute('aria-current',n===i?'step':'false'));
 wash.forEach((x,n)=>x.classList.toggle('on',n<=act));acts.forEach((x,n)=>x.classList.toggle('on',n===act));board.classList.toggle('lit',act>0)};
 addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{measure();pick()}).observe(document.body);measure();pick()}
@@ -551,13 +578,13 @@ if('IntersectionObserver'in window){const seen=new Set,bar=$('#bar');const o=new
 /* custo da mensagem ignorada: a rolagem escolhe a cena, o CSS anima a troca */
 {const trip=$('#custo'),view=$('.view'),shots=$$('.shot'),tints=$$('.tint i'),rails=$('.rails'),dots=$$('.rails button'),N=shots.length,more=$('.more span');
 const BG=['#06152f','#2347c5','#b9defa','#d4dbe5','#a6afbd','#06152f'];let at=-1,start=0,size=1;
-const measure=()=>{start=trip.getBoundingClientRect().top+scrollY;size=trip.offsetHeight-view.offsetHeight};
-const pick=()=>{const i=Math.max(0,Math.min(N-1,Math.floor((scrollY-start)/size*N)));if(i===at)return;at=i;
+const measure=()=>{start=trip.getBoundingClientRect().top+scrollY;size=trip.offsetHeight-view.offsetHeight};const passo=passos(trip,N,()=>[start,size],()=>pick());
+const pick=()=>{const i=passo(Math.max(0,Math.min(N-1,Math.floor((scrollY-start)/size*N))));if(i===at)return;at=i;
 shots.forEach((x,n)=>{x.classList.toggle('on',n===i);x.classList.toggle('past',n<i)});tints.forEach((x,n)=>x.classList.toggle('on',n<=i));
 const mid=i>0&&i<N-1;rails.classList.toggle('on',mid);
 if(mid){rails.classList.toggle('pale',i===1);rails.style.setProperty('--bg',BG[i]);rails.style.setProperty('--f',(i-1)/3)}
 dots.forEach((b,n)=>{b.classList.toggle('on',i>n);b.setAttribute('aria-current',i===n+1?'step':'false')});more.textContent=i===N-1?'Continue rolando':'Role para baixo'};
-dots.forEach((b,n)=>b.onclick=()=>{measure();scrollTo({top:start+size*(n+1.5)/N,behavior:'instant'})});
+dots.forEach((b,n)=>b.onclick=()=>{measure();scrollTo({top:start+size*(n+1.5)/N,behavior:'instant'});passo.solta();pick()});
 addEventListener('scroll',pick,{passive:true});new ResizeObserver(()=>{measure();pick()}).observe(document.body);measure();pick()}
 
 /* luz da abertura (igual a V9) */
